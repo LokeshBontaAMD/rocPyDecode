@@ -19,9 +19,11 @@
 # THE SOFTWARE.
 
 import pyRocVideoDecode.demuxer as dmx
+from pyRocVideoDecode._pyav import require_av
 import argparse
 from inspect import getmembers, isfunction
 import sys
+from pathlib import Path
 
 print('rocPyDecode Demuxer')
 rocpydecodeDemuxer = getmembers(dmx, isfunction)
@@ -53,5 +55,13 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     input_file_path = args.input
+    try:
+        require_av()
+    except ImportError as error:
+        print(f"Skipping demuxer_test: {error}")
+        sys.exit(77)
+    if not Path(input_file_path).is_file():
+        print(f"Skipping demuxer_test: test media unavailable: {input_file_path}")
+        sys.exit(77)
 
     test_all_apis(input_file_path)

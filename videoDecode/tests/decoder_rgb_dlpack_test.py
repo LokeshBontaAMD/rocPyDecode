@@ -20,10 +20,12 @@
 
 import pyRocVideoDecode.demuxer as dmx
 import pyRocVideoDecode.decoder as dec
+from pyRocVideoDecode._pyav import require_av
 from pyRocVideoDecode.types import OUT_SURFACE_MEM_DEV_COPIED
 import ctypes
 import argparse
 import sys
+from pathlib import Path
 
 
 def test_geometry(input_file_path, decoder_class, mem_type):
@@ -107,5 +109,13 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     input_file_path = args.input
+    try:
+        require_av()
+    except ImportError as error:
+        print(f"Skipping decoder_rgb_dlpack_test: {error}")
+        sys.exit(77)
+    if not Path(input_file_path).is_file():
+        print(f"Skipping decoder_rgb_dlpack_test: test media unavailable: {input_file_path}")
+        sys.exit(77)
 
     test_rgb_dlpack(input_file_path)

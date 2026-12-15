@@ -21,10 +21,15 @@
 """Optional pixel checks; requires NumPy and ROCm-compatible PyTorch."""
 import argparse
 import gc
+import sys
 from pathlib import Path
 
-import numpy as np
-import torch
+try:
+    import numpy as np
+    import torch
+except ImportError as error:
+    print(f"Skipping jpeg_tensor_test: {error}")
+    sys.exit(77)
 import pyRocJpegDecode.decoder as jdec
 
 
@@ -43,6 +48,9 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--media-dir", required=True, type=Path)
     args = parser.parse_args()
+    if not torch.cuda.is_available():
+        print("Skipping jpeg_tensor_test: PyTorch has no usable ROCm GPU")
+        sys.exit(77)
     files = sorted(args.media_dir.glob("*.jpg"))
     assert files, "No JPEG fixtures"
     _, ready = jdec.initialize_hip()
