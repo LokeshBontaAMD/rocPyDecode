@@ -79,5 +79,21 @@ rocpyvideo_add_test(video_decode_api
 rocpyvideo_add_test(video_decode_pyav_regressions
     "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/pyav_regression_test.py"
     -i "${_rocpyvideo_api_media}")
+rocpyvideo_add_test(video_decode_functions
+    "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/decoder_test.py"
+    -i "${_rocpyvideo_api_media}")
+rocpyvideo_add_test(video_decode_rgb_dlpack
+    "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/decoder_rgb_dlpack_test.py"
+    -i "${_rocpyvideo_api_media}")
+rocpyvideo_add_test(video_demux_api
+    "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/demuxer_test.py"
+    -i "${_rocpyvideo_api_media}")
+rocpyvideo_add_test(video_python_api
+    "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/video_python_api_test.py"
+    -i "${_rocpyvideo_api_media}")
+rocpyvideo_add_test(video_decode_formats
+    "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/decoder_formats_test.py")
 set_tests_properties(video_decode_api video_decode_pyav_regressions
+    video_decode_functions video_decode_rgb_dlpack video_demux_api
+    video_python_api video_decode_formats
     PROPERTIES SKIP_RETURN_CODE 77)

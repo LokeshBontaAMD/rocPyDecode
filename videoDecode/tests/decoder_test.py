@@ -18,16 +18,25 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 # THE SOFTWARE.
 
-import numpy as np
+import argparse
+import sys
+from inspect import getmembers, isfunction
+from pathlib import Path
+
+try:
+    import numpy as np
+    from pyRocVideoDecode._pyav import require_av
+    require_av()
+except ImportError as error:
+    print(f"Skipping decoder_test: {error}")
+    sys.exit(77)
+
 import rocpydecode
 from pyRocVideoDecode.decoder import GetOutputFormat, GetRocDecCodecID, GetRectangle, GetDim, GetOutputSurfaceInfo, GetRocPyDecPacket
 import pyRocVideoDecode.demuxer as dmx
 import pyRocVideoDecode.decoder as dec
-import argparse
 
 import pyRocVideoDecode.decoder as decoders
-
-from inspect import getmembers, isfunction
 
 print('rocPyDecode Decoders')
 rocpydecodeDecoders = getmembers(decoders, isfunction)
@@ -47,6 +56,9 @@ parser.add_argument(
 args = parser.parse_args()
 
 input_file_path = args.input
+if not Path(input_file_path).is_file():
+    print(f"Skipping decoder_test: test media unavailable: {input_file_path}")
+    sys.exit(77)
 
 # test all APIs
 codec_id = GetRocDecCodecID("h264")

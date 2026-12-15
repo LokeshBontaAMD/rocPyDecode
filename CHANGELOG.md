@@ -18,6 +18,13 @@ Full documentation for for rocPyDecode is available at [https://rocm.docs.amd.co
   independently.
 * Added component ownership, implementation-plan, and validation documents.
 * Added CTest suites for video demuxing, GPU decoding, and batched JPEG decoding.
+* Added the decoder function, RGB/DLPack, demuxer API, and JPEG tensor tests to
+  CTest. Each skips with exit code 77 when PyAV, NumPy, PyTorch, or the test
+  media is unavailable.
+* Added CTest tests for JPEG decoding of each chroma subsampling to RGB and
+  planar RGB, the JPEG constant names, the Python video helpers, and video
+  decoding of generated 8- and 10-bit clips with each output memory type, output
+  layout, and reconfigure flush mode.
 * Support for `gfx1250-strict` and `gfx1251`
 
 ### Changed
@@ -49,6 +56,12 @@ Full documentation for for rocPyDecode is available at [https://rocm.docs.amd.co
   files. Wheel generation remains outside the scope of this release.
 * Removed obsolete root source, package, sample, and test layouts after moving
   their maintained content into the independent child projects.
+
+### Resolved issues
+
+* `pyRocJpegDecode.types.data_type_function` returned the wrong name for 11 of
+  the 29 rocJPEG constants, because constants of different enum types with the
+  same value replaced each other in its lookup table.
 
 ### Validation
 

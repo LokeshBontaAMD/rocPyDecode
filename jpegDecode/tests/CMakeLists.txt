@@ -68,6 +68,9 @@ function(rocpyjpeg_add_test test_name)
         TIMEOUT 300)
 endfunction()
 
+rocpyjpeg_add_test(jpeg_types
+    "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/jpeg_types_test.py")
+
 # Match the regression test's top-level *.jpg fixture discovery.
 file(GLOB ROCPYJPEG_TEST_IMAGES LIST_DIRECTORIES false
     "${ROCPYJPEG_MEDIA_DIR}/*.jpg")
@@ -81,6 +84,13 @@ if(ROCPYJPEG_TEST_IMAGES)
     rocpyjpeg_add_test(jpeg_decode_input_regressions
         "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/jpeg_input_test.py"
         --media-dir "${ROCPYJPEG_MEDIA_DIR}")
+    rocpyjpeg_add_test(jpeg_decode_tensor
+        "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/jpeg_tensor_test.py"
+        --media-dir "${ROCPYJPEG_MEDIA_DIR}")
+    rocpyjpeg_add_test(jpeg_decode_formats
+        "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/jpeg_format_test.py"
+        --media-dir "${ROCPYJPEG_MEDIA_DIR}")
+    set_tests_properties(jpeg_decode_tensor jpeg_decode_formats PROPERTIES SKIP_RETURN_CODE 77)
 elseif(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
     message(FATAL_ERROR "No *.jpg test images in ${ROCPYJPEG_MEDIA_DIR}. Install the rocJPEG test media or set ROCPYJPEG_MEDIA_DIR.")
 else()
